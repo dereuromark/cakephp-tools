@@ -124,13 +124,13 @@ class Utility {
 	 *
 	 * @param string $pattern The pattern to use.
 	 * @param string $subject The string to match.
-	 * @param int|null $flags
+	 * @param 0|256|512|768|null $flags
 	 * @param int|null $offset
 	 * @return array Result
 	 */
 	public static function pregMatch($pattern, $subject, $flags = null, $offset = null): array {
 		// See pregMatchAll() for why the previous `(*UTF8)` splice was harmful and removed.
-		preg_match($pattern, $subject, $matches, (int)$flags, (int)$offset);
+		preg_match($pattern, $subject, $matches, $flags ?? 0, (int)$offset);
 
 		return $matches;
 	}
