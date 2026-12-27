@@ -967,6 +967,13 @@ class DateTime extends CakeDateTime {
 		if (!is_object($from)) {
 			$from = static::parse($from);
 		}
+		// Date-only objects have neither a time nor a timezone
+		if ($dateTime instanceof ChronosDate) {
+			$dateTime = static::parse($dateTime->format('Y-m-d'));
+		}
+		if ($from instanceof ChronosDate) {
+			$from = static::parse($from->format('Y-m-d'));
+		}
 		/** @var \DateTimeInterface $from */
 
 		if ($dateTime !== null) {

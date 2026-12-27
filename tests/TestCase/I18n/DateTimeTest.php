@@ -3,6 +3,7 @@
 namespace Tools\Test\TestCase\I18n;
 
 use Cake\Core\Configure;
+use Cake\I18n\Date;
 use DateTime as CoreDateTime;
 use Shim\TestSuite\TestCase;
 use Tools\I18n\DateTime;
@@ -598,6 +599,19 @@ class DateTimeTest extends TestCase {
 		$res = $this->Time->relLengthOfTime(date(FORMAT_DB_DATETIME, time()), null, ['plural' => 'n']);
 		//pr($res);
 		$this->assertEquals($res, __d('tools', 'justNow'));
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testRelLengthOfTimeDateOnly(): void {
+		$from = new DateTime('2026-07-18 00:00:00');
+
+		$res = $this->Time->relLengthOfTime(new Date('2023-07-18'), null, ['from' => $from]);
+		$this->assertSame('Vor 3 Jahren', $res);
+
+		$res = $this->Time->relLengthOfTime(new DateTime('2023-07-18 00:00:00'), null, ['from' => new Date('2026-07-18')]);
+		$this->assertSame('Vor 3 Jahren', $res);
 	}
 
 	/**
